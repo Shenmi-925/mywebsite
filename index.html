@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaf7ff">
   <meta name="description" content="歡迎來到 207 班級網站">
-  <title>把照片都丟這</title>
+  <title>207web</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/skeleton.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,17 +15,46 @@
       <a class="brand" href="#home">207 <span>CLASS</span></a>
       <div class="nav-links">
         <a href="#intro">簡介</a>
+        <a href="#calendar">行事曆</a>
         <a href="#gallery">相簿</a>
-        <a href="#guestbook">訪客留言</a>
+        <a href="#guestbook">留言區</a>
+        <div class="nav-account">
+          <button class="auth-toggle" id="auth-toggle" type="button" aria-expanded="false" aria-controls="auth-panel">會員</button>
+          <div class="auth-panel" id="auth-panel" hidden>
+            <div class="auth-card">
+              <h2 class="auth-panel-title">會員登入</h2>
+              <form class="auth-form" id="auth-form">
+                <div class="field">
+                  <label for="auth-email">Email</label>
+                  <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+                </div>
+                <div class="field">
+                  <label for="auth-password">密碼</label>
+                  <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="至少 6 碼" required>
+                </div>
+                <p class="auth-hint">※ 第一次使用請先輸入 Email 與密碼（至少 6 碼）點擊註冊</p>
+                <div class="auth-actions">
+                  <button class="submit-button auth-signup-button" type="submit" data-auth-action="signup">註冊</button>
+                  <button class="submit-button auth-login-button" type="submit" data-auth-action="login">登入</button>
+                </div>
+              </form>
+              <div class="auth-user" id="auth-user" hidden>
+                <p>歡迎，<span id="auth-user-email"></span></p>
+                <button class="submit-button" id="auth-signout" type="button">登出</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
+  <div class="auth-status" id="auth-status" role="status" aria-live="polite">檢查登入狀態中…</div>
 
   <section class="hero" id="home">
     <div class="hero-inner">
       <span class="eyebrow">WELCOME TO OUR CLASS</span>
       <h1>207 班級網站</h1>
-      <p>207的網站Ai夯爆了6767</p>
+      <p>207的網站夯爆了~</p>
       <a class="hero-cta" href="#intro">當拿破崙探索一下</a>
     </div>
   </section>
@@ -41,18 +71,58 @@
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">🌟</span>
           <h3>我們的班級特色</h3>
-          <p>文武雙全，理科班中的領頭羊</p>
+          <p>文武雙全，理科班中的領頭羊🔥</p>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">📣</span>
           <h3>近期活動公告</h3>
-          <p>11/22有講座跟興附盃</p>
+          <p>請參見日曆😎</p>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">💡</span>
           <h3>本週小目標</h3>
-          <p>每天閱讀25小時，睡眠這種事未來再睡也罷</p>
+          <p>每天閱讀25小時，睡眠這種事未來再睡也罷🌆✨</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section calendar-section" id="calendar">
+      <p class="calendar-login-notice" id="calendar-login-notice">※ 請先登入帳號後查看班級行事曆</p>
+      <div class="calendar-content" id="calendar-content" hidden>
+        <div class="section-heading">
+          <span class="eyebrow">CLASS 207 SCHEDULE</span>
+          <h2>班級行事曆</h2>
+          <p>掌握接下來的班級活動</p>
+        </div>
+        <section class="upcoming-section" aria-labelledby="upcoming-title">
+          <div class="calendar-subheading">
+            <h3 id="upcoming-title">✨ 最近 3 個活動</h3>
+          </div>
+          <div class="upcoming-grid" id="upcoming-events"></div>
+        </section>
+        <p class="form-status calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+        <div class="calendar-shell">
+          <div id="class-calendar"></div>
+        </div>
+        <div class="event-form-card">
+          <h3>➕ 新增班級活動</h3>
+          <form id="event-form">
+            <div class="field">
+              <label for="event-title">活動名稱</label>
+              <input id="event-title" name="title" type="text" maxlength="120" placeholder="輸入活動名稱" required>
+            </div>
+            <div class="field">
+              <label for="event-date">日期與時間</label>
+              <input id="event-date" name="event_date" type="datetime-local" required>
+            </div>
+            <div class="field">
+              <label for="event-description">備註</label>
+              <textarea id="event-description" name="description" maxlength="1000" placeholder="補充活動資訊"></textarea>
+            </div>
+            <button class="submit-button" id="event-submit-button" type="submit">新增活動</button>
+            <p class="form-status" id="event-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -63,7 +133,29 @@
           <h2>班級相簿</h2>
           <p>帥氣</p>
         </div>
-        <div class="gallery-grid">
+        <div class="gallery-upload-card">
+          <h3>📷 上傳新照片</h3>
+          <form id="photo-upload-form" hidden>
+            <div class="field">
+              <label for="photo-file">選擇照片</label>
+              <input id="photo-file" name="file" type="file" accept="image/*" required>
+            </div>
+            <div class="field">
+              <label for="photo-caption-input">照片說明</label>
+              <input id="photo-caption-input" name="caption" type="text" maxlength="120" placeholder="為這張照片寫一句說明" required>
+            </div>
+            <div class="field">
+              <label for="photo-uploader">上傳者名字</label>
+              <input id="photo-uploader" name="uploader" type="text" maxlength="60" placeholder="輸入你的名字" required>
+            </div>
+            <p class="upload-hint">圖片會等比例縮小至最長邊 1920px，並轉為 JPEG（品質 85%）；實際檔案大小依照片內容而異。</p>
+            <button class="submit-button" id="photo-upload-button" type="submit">上傳照片</button>
+            <p class="form-status" id="photo-upload-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="gallery-login-notice" id="gallery-login-notice">※ 請先登入帳號後即可上傳照片到班級相簿</p>
+        </div>
+        <p class="form-status gallery-status" id="gallery-status" role="status" aria-live="polite"></p>
+        <div class="gallery-grid" id="gallery-grid">
           <!-- 替換照片：每張圖片的 src 與 data-full 都可改成 images/照片檔名.jpg，照片放在與 index.html 同層的 images 資料夾。 -->
           <button class="photo-card" type="button" data-full="images/Test.png" data-caption="日常">
             <!-- 【在這裡換成你自己的照片】把下方 src 與此卡片的 data-full 改成 images/01-classroom.jpg，照片放在 images 資料夾。 -->
@@ -79,25 +171,29 @@
     <section class="section" id="guestbook">
       <div class="section-heading">
         <span class="eyebrow">SAY HELLO</span>
-        <h2>訪客留言板</h2>
+        <h2>留言區</h2>
         <p>快來留言！</p>
       </div>
       <div class="guestbook-layout">
-        <form class="guestbook-form" id="guestbook-form">
+        <div class="guestbook-form">
           <h3>✉️ 寫下留言</h3>
-          <div class="field">
-            <label for="visitor-name">暱稱</label>
-            <input id="visitor-name" name="name" type="text" maxlength="30" placeholder="例如：陳菊" required>
-          </div>
-          <div class="field">
-            <label for="visitor-message">留言內容</label>
-            <textarea id="visitor-message" name="message" maxlength="500" placeholder="三思而後打字" required></textarea>
-          </div>
-          <button class="submit-button" type="submit">送出留言記得要送錢</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+          <form id="guestbook-form" hidden>
+            <div class="field">
+              <label for="visitor-name">暱稱</label>
+              <input id="visitor-name" name="name" type="text" maxlength="30" placeholder="例如：陳菊" required>
+            </div>
+            <div class="field">
+              <label for="visitor-message">留言內容</label>
+              <textarea id="visitor-message" name="message" maxlength="500" placeholder="三思而後打字" required></textarea>
+            </div>
+            <button class="submit-button" type="submit">送出留言</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="guestbook-login-notice" id="guestbook-login-notice">※ 請先登入帳號後再發表留言</p>
+        </div>
         <section class="message-list" aria-labelledby="messages-title">
           <h3 id="messages-title">💬 大家的留言</h3>
+          <p class="form-status" id="messages-status" role="status" aria-live="polite"></p>
           <div class="messages" id="messages" aria-live="polite"></div>
         </section>
       </div>
@@ -113,6 +209,9 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/all/global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/locales/zh-tw/global.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
