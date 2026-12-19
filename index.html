@@ -4,296 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaf7ff">
-  <meta name="description" content="歡迎來到 207 班級網站，一起收藏我們的校園生活！">
-  <title>207 班級網站｜一起收藏青春</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --blue: #287bb5;
-      --blue-dark: #175b8b;
-      --blue-pale: #eaf7ff;
-      --yellow: #ffdb70;
-      --ink: #263b4b;
-      --muted: #647887;
-      --paper: #fff;
-      --shadow: 0 12px 32px rgb(34 92 128 / 10%);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      background: #f7fbfd;
-      color: var(--ink);
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.7;
-    }
-    a { color: inherit; }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-
-    .site-header {
-      position: sticky;
-      z-index: 5;
-      top: 0;
-      border-bottom: 1px solid rgb(40 123 181 / 10%);
-      background: rgb(255 255 255 / 92%);
-      backdrop-filter: blur(12px);
-    }
-    .nav-wrap {
-      width: min(1120px, calc(100% - 40px));
-      min-height: 72px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      color: var(--blue-dark);
-      font-size: 1.1rem;
-      font-weight: 900;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .brand span { color: #e6a900; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-links a {
-      padding: 8px 13px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: .94rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background .2s, color .2s;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible {
-      background: var(--blue-pale);
-      color: var(--blue-dark);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 96px 20px 88px;
-      background: linear-gradient(135deg, #dff3ff 0%, #f5fbff 60%, #fff4ce 100%);
-      text-align: center;
-    }
-    .hero::before, .hero::after {
-      position: absolute;
-      color: rgb(40 123 181 / 12%);
-      content: "✦";
-      font-size: 5rem;
-    }
-    .hero::before { top: 24px; left: 10%; transform: rotate(-15deg); }
-    .hero::after { right: 12%; bottom: 20px; color: rgb(230 169 0 / 22%); }
-    .hero-inner { position: relative; z-index: 1; width: min(780px, 100%); margin: auto; }
-    .eyebrow {
-      display: inline-block;
-      padding: 5px 14px;
-      border: 1px solid rgb(40 123 181 / 15%);
-      border-radius: 999px;
-      background: rgb(255 255 255 / 75%);
-      color: var(--blue-dark);
-      font-size: .9rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-    }
-    h1 {
-      margin: 20px 0 12px;
-      color: var(--blue-dark);
-      font-size: clamp(2.6rem, 8vw, 5rem);
-      letter-spacing: .04em;
-      line-height: 1.15;
-    }
-    .hero p { max-width: 610px; margin: 0 auto; color: #4f6878; font-size: 1.1rem; }
-    .hero-cta {
-      display: inline-block;
-      margin-top: 27px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      background: var(--blue);
-      box-shadow: 0 7px 18px rgb(40 123 181 / 20%);
-      color: white;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform .2s, background .2s;
-    }
-    .hero-cta:hover { transform: translateY(-2px); background: var(--blue-dark); }
-
-    main { width: min(1060px, calc(100% - 40px)); margin: auto; }
-    .section { padding: 76px 0; }
-    .section-heading { margin-bottom: 30px; text-align: center; }
-    .section-heading .eyebrow { background: #fff6d8; border-color: #ffedb2; color: #8a6800; }
-    h2 { margin: 12px 0 5px; color: var(--blue-dark); font-size: clamp(1.8rem, 5vw, 2.5rem); }
-    .section-heading p { margin: 0; color: var(--muted); }
-
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .feature-card {
-      min-height: 190px;
-      padding: 23px;
-      border: 1px solid #e8f0f4;
-      border-radius: 18px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-    .feature-icon {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border-radius: 14px;
-      background: var(--blue-pale);
-      font-size: 1.35rem;
-    }
-    .feature-card:nth-child(2) .feature-icon { background: #fff4ce; }
-    .feature-card:nth-child(3) .feature-icon { background: #fce9ed; }
-    .feature-card h3 { margin: 13px 0 5px; font-size: 1.13rem; }
-    .feature-card p { margin: 0; color: var(--muted); font-size: .96rem; }
-
-    .gallery-section { width: 100vw; margin-left: calc(50% - 50vw); background: #eef8fd; }
-    .gallery-inner { width: min(1060px, calc(100% - 40px)); margin: auto; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .photo-card {
-      overflow: hidden;
-      padding: 0;
-      border: 0;
-      border-radius: 17px;
-      background: white;
-      box-shadow: var(--shadow);
-      color: var(--ink);
-      text-align: left;
-      transition: transform .2s;
-    }
-    .photo-card:hover { transform: translateY(-4px); }
-    .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .photo-caption { display: block; padding: 12px 15px 14px; font-weight: 750; }
-    .gallery-note { margin: 20px 0 0; color: var(--muted); font-size: .92rem; text-align: center; }
-    .gallery-note code {
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: #e1eef5;
-      color: var(--blue-dark);
-    }
-
-    .guestbook-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
-    .guestbook-form, .message-list {
-      padding: 24px;
-      border: 1px solid #e8f0f4;
-      border-radius: 18px;
-      background: white;
-      box-shadow: var(--shadow);
-    }
-    .guestbook-form h3, .message-list h3 { margin: 0 0 16px; color: var(--blue-dark); }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; margin-bottom: 6px; font-size: .93rem; font-weight: 750; }
-    .field input, .field textarea {
-      display: block;
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cfdee7;
-      border-radius: 10px;
-      background: #fcfeff;
-      color: var(--ink);
-    }
-    .field input:focus, .field textarea:focus { outline: 3px solid rgb(40 123 181 / 17%); border-color: var(--blue); }
-    .field textarea { min-height: 125px; resize: vertical; }
-    .submit-button {
-      width: 100%;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 10px;
-      background: var(--blue);
-      color: white;
-      font-weight: 850;
-      transition: background .2s;
-    }
-    .submit-button:hover { background: var(--blue-dark); }
-    .form-status { min-height: 1.5em; margin: 9px 0 0; color: #a13d37; font-size: .9rem; }
-    .messages { display: grid; gap: 12px; }
-    .message-card {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid #edf2f5;
-      border-radius: 13px;
-      background: #fbfdfe;
-    }
-    .avatar {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border-radius: 50%;
-      background: #fff0c2;
-      font-size: 1.4rem;
-    }
-    .message-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
-    .message-name { font-weight: 850; }
-    .message-time { color: var(--muted); font-size: .8rem; }
-    .message-text { margin: 5px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .empty-state { margin: 0; padding: 16px 0; color: var(--muted); text-align: center; }
-
-    footer { padding: 23px 20px; background: #eaf7ff; color: var(--muted); text-align: center; font-size: .9rem; }
-
-    .lightbox {
-      width: min(900px, calc(100% - 30px));
-      max-width: none;
-      max-height: 90vh;
-      padding: 0;
-      overflow: hidden;
-      border: 0;
-      border-radius: 16px;
-      background: #17232c;
-      color: white;
-    }
-    .lightbox::backdrop { background: rgb(12 25 36 / 82%); backdrop-filter: blur(4px); }
-    .lightbox img { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
-    .lightbox-caption { margin: 0; padding: 12px 55px 14px 16px; }
-    .lightbox-close {
-      position: absolute;
-      top: 9px;
-      right: 9px;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 50%;
-      background: rgb(0 0 0 / 55%);
-      color: white;
-      font-size: 1.5rem;
-    }
-
-    @media (max-width: 720px) {
-      .nav-wrap { width: min(100% - 24px, 560px); min-height: 66px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 1px; padding: 8px 0; }
-      .nav-links { width: 100%; gap: 2px; }
-      .nav-links a { padding: 5px 10px; font-size: .87rem; }
-      html { scroll-padding-top: 105px; }
-      .hero { padding: 72px 20px 66px; }
-      .feature-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; }
-      .guestbook-layout { grid-template-columns: 1fr; }
-      .section { padding: 58px 0; }
-    }
-    @media (max-width: 440px) {
-      main, .gallery-inner { width: calc(100% - 28px); }
-      .feature-grid, .gallery-grid { grid-template-columns: 1fr; }
-      .feature-card { min-height: auto; }
-      .photo-card img { aspect-ratio: 16 / 10; }
-      .guestbook-form, .message-list { padding: 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="description" content="歡迎來到 207 班級網站">
+  <title>把照片都丟這</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav-wrap" aria-label="主要導覽">
-      <a class="brand" href="#home">☀️ 207 <span>CLASS</span></a>
+      <a class="brand" href="#home">207 <span>CLASS</span></a>
       <div class="nav-links">
-        <a href="#intro">班級簡介</a>
-        <a href="#gallery">班級相簿</a>
-        <a href="#guestbook">訪客留言板</a>
+        <a href="#intro">簡介</a>
+        <a href="#gallery">相簿</a>
+        <a href="#guestbook">訪客留言</a>
       </div>
     </nav>
   </header>
@@ -302,8 +24,8 @@
     <div class="hero-inner">
       <span class="eyebrow">WELCOME TO OUR CLASS</span>
       <h1>207 班級網站</h1>
-      <p>歡迎來到 207 的小天地！這裡收藏著我們一起學習、一起歡笑的日常，快來看看班上的新鮮事，也留下你的祝福吧！</p>
-      <a class="hero-cta" href="#intro">探索我們的班級 ↓</a>
+      <p>207的網站Ai夯爆了6767</p>
+      <a class="hero-cta" href="#intro">當拿破崙探索一下</a>
     </div>
   </section>
 
@@ -312,24 +34,24 @@
       <div class="section-heading">
         <span class="eyebrow">ABOUT CLASS 207</span>
         <h2>班級簡介</h2>
-        <p>每天一點點進步，一起創造最棒的回憶！</p>
+        <p>你知不知道什麼是噹噹噹噹的</p>
       </div>
       <div class="feature-grid">
         <!-- 以下卡片為範例內容，可直接修改標題與介紹。 -->
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">🌟</span>
           <h3>我們的班級特色</h3>
-          <p>我們是充滿活力、互相幫忙的 207！每個人都有自己的閃亮特色，合在一起就是最棒的團隊。</p>
+          <p>文武雙全，理科班中的領頭羊</p>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">📣</span>
           <h3>近期活動公告</h3>
-          <p>【範例公告】下週五是班級同樂日，記得帶上好心情，也別忘了準時集合喔！</p>
+          <p>11/22有講座跟興附盃</p>
         </article>
         <article class="feature-card">
           <span class="feature-icon" aria-hidden="true">💡</span>
           <h3>本週小目標</h3>
-          <p>【範例內容】每天閱讀 15 分鐘，主動向同學說聲早安，讓我們一起把小事做得很棒。</p>
+          <p>每天閱讀25小時，睡眠這種事未來再睡也罷</p>
         </article>
       </div>
     </section>
@@ -339,36 +61,18 @@
         <div class="section-heading">
           <span class="eyebrow">OUR LITTLE MOMENTS</span>
           <h2>班級相簿</h2>
-          <p>把平凡的日子，收藏成閃亮的回憶。</p>
+          <p>帥氣</p>
         </div>
         <div class="gallery-grid">
-          <!-- 替換照片：把 src 改成例如 photos/sports-day.jpg，並將照片放進與 index.html 同層的 photos 資料夾。 -->
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="一起上課的日常">
-            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="校園裡的學生們" loading="lazy">
-            <span class="photo-caption">一起上課的日常 📚</span>
+          <!-- 替換照片：每張圖片的 src 與 data-full 都可改成 images/照片檔名.jpg，照片放在與 index.html 同層的 images 資料夾。 -->
+          <button class="photo-card" type="button" data-full="images/Test.png" data-caption="日常">
+            <!-- 【在這裡換成你自己的照片】把下方 src 與此卡片的 data-full 改成 images/01-classroom.jpg，照片放在 images 資料夾。 -->
+            <img src="images/Test.png", alt="6767" class="photo-thumb">
+            <span class="photo-caption">日常</span>
           </button>
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="活動日的歡樂時光">
-            <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="同學們一起參加活動" loading="lazy">
-            <span class="photo-caption">活動日的歡樂時光 🎈</span>
-          </button>
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="認真學習的我們">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="教室裡的學習時光" loading="lazy">
-            <span class="photo-caption">認真學習的我們 ✏️</span>
-          </button>
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="操場上一起奔跑">
-            <img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="戶外活動中的學生" loading="lazy">
-            <span class="photo-caption">操場上一起奔跑 🏃</span>
-          </button>
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="最棒的班級夥伴">
-            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="朋友們一起留下紀念" loading="lazy">
-            <span class="photo-caption">最棒的班級夥伴 🫶</span>
-          </button>
-          <button class="photo-card" type="button" data-full="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" data-caption="一起探索新知">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="同學在課堂上學習" loading="lazy">
-            <span class="photo-caption">一起探索新知 🔎</span>
-          </button>
+          
         </div>
-        <p class="gallery-note">換成自己的照片：將圖片放進 <code>photos/</code> 資料夾，再把上方圖片的 <code>src</code> 和 <code>data-full</code> 改為 <code>photos/檔名.jpg</code>。</p>
+        <!-- <p class="gallery-note">換成自己的照片：將圖片放進 <code>images/</code> 資料夾，再把上方圖片的 <code>src</code> 和 <code>data-full</code> 改為 <code>images/01-class-photo.jpg</code>。</p> -->
       </div>
     </section>
 
@@ -376,20 +80,20 @@
       <div class="section-heading">
         <span class="eyebrow">SAY HELLO</span>
         <h2>訪客留言板</h2>
-        <p>留下你的名字和祝福，讓 207 收到你的心意！</p>
+        <p>快來留言！</p>
       </div>
       <div class="guestbook-layout">
         <form class="guestbook-form" id="guestbook-form">
           <h3>✉️ 寫下留言</h3>
           <div class="field">
-            <label for="visitor-name">訪客暱稱</label>
-            <input id="visitor-name" name="name" type="text" maxlength="30" placeholder="例如：隔壁班的小安" required>
+            <label for="visitor-name">暱稱</label>
+            <input id="visitor-name" name="name" type="text" maxlength="30" placeholder="例如：陳菊" required>
           </div>
           <div class="field">
             <label for="visitor-message">留言內容</label>
-            <textarea id="visitor-message" name="message" maxlength="500" placeholder="想對 207 說些什麼呢？" required></textarea>
+            <textarea id="visitor-message" name="message" maxlength="500" placeholder="三思而後打字" required></textarea>
           </div>
-          <button class="submit-button" type="submit">送出留言 💌</button>
+          <button class="submit-button" type="submit">送出留言記得要送錢</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
         <section class="message-list" aria-labelledby="messages-title">
@@ -400,7 +104,8 @@
     </section>
   </main>
 
-  <footer>Made with ☀️ by Class 207 · 一起把青春過得閃閃發亮</footer>
+  <footer>Merry Christmas & Happy New Year 2027! 🎄✨</footer>
+  </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="照片放大預覽">
     <button class="lightbox-close" type="button" aria-label="關閉照片預覽">×</button>
@@ -408,105 +113,6 @@
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </dialog>
 
-  <script>
-    const STORAGE_KEY = "class207-guestbook";
-    const avatarChoices = ["🐻", "🐰", "🐱", "🐼", "🦊", "🐸", "🐣", "🦄"];
-    const form = document.querySelector("#guestbook-form");
-    const messagesElement = document.querySelector("#messages");
-    const statusElement = document.querySelector("#form-status");
-
-    // 從瀏覽器讀取留言；若尚無資料，顯示空白留言板。
-    function loadMessages() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return [];
-      const messages = JSON.parse(saved);
-      return Array.isArray(messages) ? messages : [];
-    }
-
-    // 建立留言卡片時使用 textContent，避免把訪客輸入當成 HTML 執行。
-    function renderMessages(messages) {
-      messagesElement.replaceChildren();
-      if (messages.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "empty-state";
-        empty.textContent = "還沒有留言，來當第一位留言的朋友吧！";
-        messagesElement.append(empty);
-        return;
-      }
-
-      messages.forEach((message) => {
-        const card = document.createElement("article");
-        card.className = "message-card";
-
-        const avatar = document.createElement("span");
-        avatar.className = "avatar";
-        avatar.setAttribute("aria-hidden", "true");
-        avatar.textContent = message.avatar;
-
-        const content = document.createElement("div");
-        const meta = document.createElement("div");
-        meta.className = "message-meta";
-        const name = document.createElement("span");
-        name.className = "message-name";
-        name.textContent = message.name;
-        const time = document.createElement("time");
-        time.className = "message-time";
-        time.dateTime = message.createdAt;
-        time.textContent = new Date(message.createdAt).toLocaleString("zh-TW");
-        const text = document.createElement("p");
-        text.className = "message-text";
-        text.textContent = message.text;
-
-        meta.append(name, time);
-        content.append(meta, text);
-        card.append(avatar, content);
-        messagesElement.append(card);
-      });
-    }
-
-    // 未來若要讓不同電腦的訪客共用留言，請在這裡將 localStorage 讀取改接 Firebase/Supabase。
-    let messages = loadMessages();
-    renderMessages(messages);
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = form.elements.name.value.trim();
-      const text = form.elements.message.value.trim();
-      if (!name || !text) {
-        statusElement.textContent = "暱稱和留言內容都要填寫喔！";
-        return;
-      }
-
-      const newMessage = {
-        name,
-        text,
-        avatar: avatarChoices[Math.floor(Math.random() * avatarChoices.length)],
-        createdAt: new Date().toISOString()
-      };
-      messages = [newMessage, ...messages];
-
-      // 雲端資料庫串接位置：在此將新留言寫入 Firebase/Supabase，並以雲端資料取代下方的 localStorage。
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-      renderMessages(messages);
-      form.reset();
-      statusElement.textContent = "留言送出成功，謝謝你的祝福！";
-    });
-
-    const lightbox = document.querySelector("#lightbox");
-    const lightboxImage = document.querySelector("#lightbox-image");
-    const lightboxCaption = document.querySelector("#lightbox-caption");
-    document.querySelectorAll(".photo-card").forEach((photo) => {
-      photo.addEventListener("click", () => {
-        lightboxImage.src = photo.dataset.full;
-        lightboxImage.alt = photo.querySelector("img").alt;
-        lightboxCaption.textContent = photo.dataset.caption;
-        lightbox.showModal();
-      });
-    });
-    document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
